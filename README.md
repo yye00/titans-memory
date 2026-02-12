@@ -1,45 +1,80 @@
 # TITANS Memory MCP Server
 
-A TITANS-enhanced memory layer for AI agents built on mem0ai. Implements surprise-based learning, intelligent forgetting, and memory routing based on the TITANS paper and follow-up research (MoM, LM2, M+).
+A TITANS-enhanced memory layer for AI agents built on mem0ai. Implements surprise-based learning, intelligent forgetting, and memory routing based on the TITANS paper.
 
-## Key Features
+## Status: ✅ Production Ready
 
-- **Surprise-based memorization**: Memorable = unexpected
-- **Past surprise momentum**: Context-aware learning
-- **Usefulness tracking**: Success/failure feedback
-- **Time-based decay**: Forgetting old unused memories
-- **Memory routing**: Specialized pools (facts, preferences, lessons, context)
-- **Forgetting lifecycle**: active → demoted → archived
+- **Version:** 0.1.0
+- **Tests:** 88/88 passing
+- **Backend:** OpenAI (gpt-4o-mini + text-embedding-3-small)
 
 ## Quick Start
 
+### Prerequisites
+- Python 3.11+
+- OpenAI API key
+
+### Installation
+
 ```bash
-# Run the setup script
-./init.sh
+cd titans-memory
+uv sync
+```
 
-# Start the MCP server
+### Running the Server
+
+```bash
+export OPENAI_API_KEY="your-key-here"
 uv run titans-memory
-
-# Run tests
-uv run pytest
 ```
 
-## Architecture
+### Claude Desktop Integration
 
+Add to `~/.claude/claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "titans-memory": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/titans-memory", "run", "titans-memory"],
+      "env": {
+        "OPENAI_API_KEY": "your-key-here"
+      }
+    }
+  }
+}
 ```
-src/titans_memory/
-├── __init__.py        # Package initialization
-├── server.py          # FastMCP server entry point
-├── tools.py           # MCP tool definitions (12 tools)
-├── memory.py          # mem0ai wrapper with TITANS
-├── titans.py          # TITANS metrics calculations
-├── routing.py         # Memory pool routing
-└── config.py          # Configuration management
-```
+
+## MCP Tools (12 total)
+
+### Core Operations
+| Tool | Description |
+|------|-------------|
+| `titans_add` | Add memory with surprise calculation |
+| `titans_search` | Search with TITANS ranking |
+| `titans_get` | Get memory by ID |
+| `titans_update` | Update memory content |
+| `titans_delete` | Delete memory |
+
+### TITANS-Specific
+| Tool | Description |
+|------|-------------|
+| `titans_record_feedback` | Record success/failure feedback |
+| `titans_get_candidates` | Get forgetting candidates |
+| `titans_demote` | Demote memory (reduce priority) |
+| `titans_archive` | Archive memory (remove from search) |
+| `titans_get_stats` | Get statistics |
+
+### Routing
+| Tool | Description |
+|------|-------------|
+| `titans_route` | Route to specific pool |
+| `titans_search_pool` | Search within pool |
 
 ## TITANS Metrics
 
-- **surprise_score**: Gradient-based surprise on add (0.0-1.0)
+- **surprise_score** (0.0-1.0): How novel/unexpected the memory is
 - **past_surprise**: Accumulated surprise momentum
 - **usefulness_score**: times_successful / times_applied
 - **decay_factor**: exp(-decay_rate × days_since_access)
@@ -53,63 +88,57 @@ src/titans_memory/
 - **lessons**: Learned patterns
 - **context**: Session context
 
-## MCP Tools (12 total)
+## Architecture
 
-### Core Operations
-- `titans_add`: Add memory with surprise calculation
-- `titans_search`: Search with TITANS ranking
-- `titans_get`: Get memory by ID
-- `titans_update`: Update memory content
-- `titans_delete`: Delete memory
-
-### TITANS-Specific
-- `titans_record_feedback`: Record success/failure
-- `titans_get_candidates`: Get forgetting candidates
-- `titans_demote`: Demote memory
-- `titans_archive`: Archive memory
-- `titans_get_stats`: Get statistics
-
-### Routing
-- `titans_route`: Route to specific pool
-- `titans_search_pool`: Search within pool
+```
+src/titans_memory/
+├── __init__.py        # Package initialization
+├── server.py          # FastMCP server (12 MCP tools)
+├── memory.py          # mem0ai wrapper with TITANS
+├── titans.py          # TITANS metrics calculations
+├── routing.py         # Memory pool routing
+└── config.py          # Configuration management
+```
 
 ## Configuration
 
-Configuration via environment variables (see `.env`):
+Environment variables:
 
 ```bash
+# Required
+OPENAI_API_KEY=sk-...
+
+# Optional TITANS parameters (defaults shown)
 TITANS_DECAY_RATE=0.01
 TITANS_SURPRISE_MOMENTUM=0.7
 TITANS_DEMOTE_THRESHOLD=0.3
 TITANS_ARCHIVE_THRESHOLD=0.15
-TITANS_PURGE_THRESHOLD=0.05
 ```
-
-## LLM Configuration
-
-Uses Claude Sonnet 4 via Claude Code Max Pro OAuth. No separate API key required for Max Pro subscribers.
 
 ## Development
 
 ```bash
-# Install dependencies
-uv sync
+# Install with dev dependencies
+uv sync --dev
 
-# Run tests with coverage
-uv run pytest --cov=src/titans_memory --cov-report=term-missing
+# Run tests
+uv run pytest tests/ -v
 
-# Format code
-uv run ruff format src/
-
-# Lint code
-uv run ruff check src/
+# Run specific test file
+uv run pytest tests/test_titans.py -v
 ```
 
-## Performance Targets
+## Test Coverage
 
-- Add memory: < 500ms
-- Search (100 memories): < 200ms
-- Server startup: < 3s
+| Category | Tests |
+|----------|-------|
+| TITANS Metrics | 26 |
+| Memory Operations | 31 |
+| End-to-End | 6 |
+| Tool Validation | 13 |
+| Persistence | 5 |
+| Performance | 7 |
+| **Total** | **88** |
 
 ## License
 
@@ -117,7 +146,6 @@ MIT
 
 ## References
 
-- TITANS paper: Surprise-based learning and memory
-- MoM: Mixture of Memories
-- LM2: Long-term Memory Management
-- M+: Memory Plus extensions
+- [TITANS Paper](https://arxiv.org/abs/2501.00663) - Test-Time Training for Memory
+- [mem0ai](https://github.com/mem0ai/mem0) - Memory backend
+- [FastMCP](https://gofastmcp.com) - MCP server framework
