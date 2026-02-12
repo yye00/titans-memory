@@ -67,24 +67,23 @@ class TitansConfig(BaseModel):
     mem0_config: Dict = Field(
         default_factory=lambda: {
             "llm": {
-                "provider": "ollama",
+                "provider": "openai",
                 "config": {
-                    "model": "qwen2.5:1.5b",
-                    "ollama_base_url": "http://localhost:11434",
+                    "model": "gpt-4o-mini",
                 },
             },
             "embedder": {
-                "provider": "fastembed",
+                "provider": "openai",
                 "config": {
-                    "model": "BAAI/bge-small-en-v1.5",
+                    "model": "text-embedding-3-small",
                 },
             },
             "vector_store": {
                 "provider": "qdrant",
                 "config": {
-                    "collection_name": "titans_memory",
-                    "embedding_model_dims": 384,  # bge-small-en-v1.5 dimension
-                    "path": "/tmp/titans_qdrant",
+                    "collection_name": "titans_memory_openai",
+                    "embedding_model_dims": 1536,  # OpenAI text-embedding-3-small dimension
+                    "path": "/tmp/titans_qdrant_openai",
                 },
             },
         }
