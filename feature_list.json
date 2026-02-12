@@ -1,0 +1,760 @@
+[
+  {
+    "id": "F001",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": [],
+    "description": "Create project structure with src/titans_memory/ directory and all required files",
+    "steps": [
+      "Step 1: Create src/titans_memory/ directory",
+      "Step 2: Create __init__.py with version",
+      "Step 3: Create empty module files",
+      "Step 4: Create pyproject.toml",
+      "Step 5: Verify structure matches spec"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F002",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F001"],
+    "description": "Create pyproject.toml with all required dependencies: fastmcp, mem0ai, pydantic, numpy",
+    "steps": [
+      "Step 1: Create pyproject.toml",
+      "Step 2: Add project metadata (name, version, description)",
+      "Step 3: Add dependencies: fastmcp, mem0ai, pydantic, numpy",
+      "Step 4: Add dev dependencies: pytest, pytest-asyncio",
+      "Step 5: Configure entry point for MCP server",
+      "Step 6: Verify with: uv sync"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F003",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F001"],
+    "description": "Create configuration module with TITANS parameters and environment loading",
+    "steps": [
+      "Step 1: Create config.py",
+      "Step 2: Define TitansConfig Pydantic model",
+      "Step 3: Add TITANS parameters: decay_rate=0.01, surprise_momentum=0.7",
+      "Step 4: Add thresholds: demote=0.3, archive=0.15, purge=0.05",
+      "Step 5: Add memory pools: facts, preferences, lessons, context",
+      "Step 6: Load from environment variables with defaults",
+      "Step 7: Test config loading"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F004",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F002", "F003"],
+    "description": "Create memory module that wraps mem0ai with TITANS metadata storage",
+    "steps": [
+      "Step 1: Create memory.py",
+      "Step 2: Initialize mem0ai Memory client",
+      "Step 3: Configure for Claude (anthropic provider)",
+      "Step 4: Add TITANS metadata to mem0ai metadata field",
+      "Step 5: Implement add_memory() with metadata",
+      "Step 6: Implement search_memories() with metadata retrieval",
+      "Step 7: Implement get_memory() by ID",
+      "Step 8: Implement update_memory()",
+      "Step 9: Implement delete_memory()",
+      "Step 10: Test CRUD operations"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F005",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F003"],
+    "description": "Implement TITANS metrics: surprise, decay, usefulness, retrieval_weight",
+    "steps": [
+      "Step 1: Create titans.py",
+      "Step 2: Implement calculate_surprise(content, memory_pool)",
+      "Step 3: Implement momentary surprise (1 - max_similarity)",
+      "Step 4: Implement past surprise with momentum (eta)",
+      "Step 5: Implement calculate_decay(days_since_access)",
+      "Step 6: Implement calculate_usefulness(times_successful, times_applied)",
+      "Step 7: Implement calculate_retrieval_weight(memory)",
+      "Step 8: Test each calculation with known values"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F006",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F003"],
+    "description": "Implement memory routing to specialized pools based on content",
+    "steps": [
+      "Step 1: Create routing.py",
+      "Step 2: Define MemoryPool enum: facts, preferences, lessons, context",
+      "Step 3: Implement route_memory(content) -> MemoryPool",
+      "Step 4: Use keyword/pattern matching for routing",
+      "Step 5: Allow explicit pool override",
+      "Step 6: Test routing with sample content"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F007",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F004"],
+    "description": "Create the FastMCP server entry point",
+    "steps": [
+      "Step 1: Create server.py",
+      "Step 2: Import FastMCP",
+      "Step 3: Create MCP server instance",
+      "Step 4: Register tools from tools.py",
+      "Step 5: Add server startup/shutdown hooks",
+      "Step 6: Test server starts without error"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F008",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F004", "F005", "F007"],
+    "description": "Implement core MCP tools: titans_add, titans_search, titans_get, titans_update, titans_delete",
+    "steps": [
+      "Step 1: Create tools.py",
+      "Step 2: Implement titans_add tool",
+      "Step 3: Implement titans_search tool with TITANS ranking",
+      "Step 4: Implement titans_get tool",
+      "Step 5: Implement titans_update tool",
+      "Step 6: Implement titans_delete tool",
+      "Step 7: Test each tool via MCP"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F009",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F005", "F008"],
+    "description": "titans_add calculates surprise score on add and stores with metadata",
+    "steps": [
+      "Step 1: In titans_add, get existing memories for context",
+      "Step 2: Calculate surprise score",
+      "Step 3: Route to appropriate pool",
+      "Step 4: Store with TITANS metadata",
+      "Step 5: Update past_surprise state",
+      "Step 6: Return memory with metrics",
+      "Step 7: Test: novel content has high surprise",
+      "Step 8: Test: familiar content has low surprise"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F010",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F005", "F008"],
+    "description": "titans_search returns results ranked by retrieval_weight",
+    "steps": [
+      "Step 1: In titans_search, call mem0ai search",
+      "Step 2: For each result, calculate current decay_factor",
+      "Step 3: Calculate retrieval_weight",
+      "Step 4: Sort by retrieval_weight descending",
+      "Step 5: Update last_accessed_at for returned memories",
+      "Step 6: Increment times_applied",
+      "Step 7: Return with all TITANS metrics",
+      "Step 8: Test: higher usefulness ranks higher"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F011",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F008"],
+    "description": "Record success/failure feedback for memory usage",
+    "steps": [
+      "Step 1: Add titans_record_feedback tool",
+      "Step 2: Accept memory_id and success (bool)",
+      "Step 3: Increment times_applied",
+      "Step 4: If success, increment times_successful",
+      "Step 5: Recalculate usefulness_score",
+      "Step 6: Update memory metadata",
+      "Step 7: Test: 7/10 success = 0.7 usefulness"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F012",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F005", "F008"],
+    "description": "Get memories that are candidates for forgetting",
+    "steps": [
+      "Step 1: Add titans_get_candidates tool",
+      "Step 2: Accept threshold parameter (default 0.3)",
+      "Step 3: Filter: status=active, times_applied>=5, usefulness<=threshold",
+      "Step 4: Filter: age >= 14 days",
+      "Step 5: Sort by retrieval_weight ascending",
+      "Step 6: Return candidates with metrics",
+      "Step 7: Test: low-usefulness memories returned"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F013",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F008"],
+    "description": "Demote a memory (reduce priority, keep accessible)",
+    "steps": [
+      "Step 1: Add titans_demote tool",
+      "Step 2: Accept memory_id",
+      "Step 3: Set status = 'demoted'",
+      "Step 4: Set demoted_at timestamp",
+      "Step 5: Update memory metadata",
+      "Step 6: Test: demoted memory has status=demoted"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F014",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F008"],
+    "description": "Archive a memory (remove from active search, keep for restore)",
+    "steps": [
+      "Step 1: Add titans_archive tool",
+      "Step 2: Accept memory_id",
+      "Step 3: Set status = 'archived'",
+      "Step 4: Set archived_at timestamp",
+      "Step 5: Update memory metadata",
+      "Step 6: Test: archived memory excluded from search"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F015",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "medium",
+    "depends_on": ["F008"],
+    "description": "Get statistics about memory pools and TITANS metrics",
+    "steps": [
+      "Step 1: Add titans_get_stats tool",
+      "Step 2: Count memories per pool",
+      "Step 3: Count by status (active, demoted, archived)",
+      "Step 4: Calculate average usefulness",
+      "Step 5: Calculate average surprise",
+      "Step 6: Return stats object",
+      "Step 7: Test: stats reflect actual state"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F016",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "medium",
+    "depends_on": ["F006", "F008"],
+    "description": "Explicitly route a memory to a specific pool",
+    "steps": [
+      "Step 1: Add titans_route tool",
+      "Step 2: Accept memory_id and pool",
+      "Step 3: Validate pool is valid",
+      "Step 4: Update memory pool metadata",
+      "Step 5: Test: memory moved to new pool"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F017",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "medium",
+    "depends_on": ["F006", "F010"],
+    "description": "Search within a specific memory pool",
+    "steps": [
+      "Step 1: Add titans_search_pool tool",
+      "Step 2: Accept query and pool",
+      "Step 3: Filter by pool in metadata",
+      "Step 4: Apply TITANS ranking",
+      "Step 5: Test: only pool memories returned"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F018",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F005"],
+    "description": "Unit tests for surprise, decay, usefulness, retrieval_weight calculations",
+    "steps": [
+      "Step 1: Create tests/test_titans.py",
+      "Step 2: Test calculate_surprise with novel content > 0.7",
+      "Step 3: Test calculate_surprise with familiar content < 0.3",
+      "Step 4: Test calculate_decay: 30 days ≈ 0.74",
+      "Step 5: Test calculate_decay: 90 days ≈ 0.41",
+      "Step 6: Test calculate_usefulness: 7/10 = 0.7",
+      "Step 7: Test calculate_retrieval_weight formula"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F019",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F008", "F011", "F012", "F013", "F014", "F015", "F016", "F017"],
+    "description": "Integration tests for all 12 MCP tools",
+    "steps": [
+      "Step 1: Create tests/test_tools.py",
+      "Step 2: Test titans_add stores with metrics",
+      "Step 3: Test titans_search returns ranked results",
+      "Step 4: Test titans_get returns memory with metrics",
+      "Step 5: Test titans_update modifies content",
+      "Step 6: Test titans_delete removes memory",
+      "Step 7: Test titans_record_feedback updates usefulness",
+      "Step 8: Test titans_get_candidates filters correctly",
+      "Step 9: Test titans_demote sets status",
+      "Step 10: Test titans_archive excludes from search",
+      "Step 11: Test titans_get_stats returns counts",
+      "Step 12: Test titans_route moves to pool",
+      "Step 13: Test titans_search_pool filters by pool"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F020",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F019"],
+    "description": "End-to-end test of complete memory lifecycle",
+    "steps": [
+      "Step 1: Create tests/test_e2e.py",
+      "Step 2: Add 10 diverse memories across pools",
+      "Step 3: Search and verify ranking",
+      "Step 4: Record 5 success, 5 failure feedback",
+      "Step 5: Verify usefulness = 0.5",
+      "Step 6: Simulate 30 days (mock time)",
+      "Step 7: Verify decay ≈ 0.74",
+      "Step 8: Get forgetting candidates",
+      "Step 9: Demote lowest usefulness",
+      "Step 10: Verify status = demoted",
+      "Step 11: Archive old memory",
+      "Step 12: Verify excluded from search"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F021",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "critical",
+    "depends_on": ["F019"],
+    "description": "Ensure all 12 MCP tools are registered and respond without error",
+    "steps": [
+      "Step 1: Start MCP server",
+      "Step 2: List available tools",
+      "Step 3: Verify 12 tools present",
+      "Step 4: Call each tool with valid input",
+      "Step 5: Verify no errors"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F022",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "high",
+    "depends_on": ["F020"],
+    "description": "Ensure memories survive server restart",
+    "steps": [
+      "Step 1: Add memory",
+      "Step 2: Stop server",
+      "Step 3: Start server",
+      "Step 4: Search for memory",
+      "Step 5: Verify memory exists with metrics"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  },
+  {
+    "id": "F023",
+    "spec_version_added": 1,
+    "category": "functional",
+    "priority": "medium",
+    "depends_on": ["F020"],
+    "description": "Ensure performance meets targets: add < 500ms, search < 200ms, startup < 3s",
+    "steps": [
+      "Step 1: Benchmark titans_add: < 500ms",
+      "Step 2: Benchmark titans_search (100 memories): < 200ms",
+      "Step 3: Benchmark server startup: < 3s",
+      "Step 4: Document results"
+    ],
+    "passes": false,
+    "passed_at": null,
+    "needs_reverification": false,
+    "reverification_reason": null,
+    "deprecated": false,
+    "research_required": false,
+    "research_complete": false,
+    "research_queries": [],
+    "changelog": [
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T00:00:00Z",
+        "action": "created",
+        "description": "Initial feature from spec v1"
+      }
+    ]
+  }
+]
