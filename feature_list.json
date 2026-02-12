@@ -304,8 +304,8 @@
       "Step 6: Implement titans_delete tool",
       "Step 7: Test each tool via MCP"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T22:01:13.278078",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -318,6 +318,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T22:01:13.278078",
+        "action": "completed",
+        "description": "Feature implemented and verified with tests"
       }
     ]
   },
@@ -655,8 +661,8 @@
       "Step 6: Test calculate_usefulness: 7/10 = 0.7",
       "Step 7: Test calculate_retrieval_weight formula"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T22:01:13.278078",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -669,6 +675,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T22:01:13.278078",
+        "action": "completed",
+        "description": "Feature implemented and verified with tests"
       }
     ]
   },
