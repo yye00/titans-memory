@@ -5,7 +5,7 @@ import logging
 from fastmcp import FastMCP
 
 from . import __version__
-from .memory import titans_memory
+from .memory import get_titans_memory
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -28,7 +28,7 @@ def titans_add(content: str, pool: str = None, metadata: dict = None) -> dict:
         Memory with TITANS metrics
     """
     logger.info(f"Adding memory to pool: {pool or 'auto'}")
-    return titans_memory.add_memory(content, pool=pool, metadata=metadata)
+    return get_titans_memory().add_memory(content, pool=pool, metadata=metadata)
 
 
 @mcp.tool()
@@ -44,7 +44,7 @@ def titans_search(query: str, pool: str = None, limit: int = 10) -> list:
         List of memories ranked by retrieval_weight
     """
     logger.info(f"Searching memories: {query}")
-    return titans_memory.search_memories(query, pool=pool, limit=limit)
+    return get_titans_memory().search_memories(query, pool=pool, limit=limit)
 
 
 @mcp.tool()
@@ -57,7 +57,7 @@ def titans_get(memory_id: str) -> dict:
     Returns:
         Memory dict or None
     """
-    return titans_memory.get_memory(memory_id)
+    return get_titans_memory().get_memory(memory_id)
 
 
 @mcp.tool()
@@ -72,7 +72,7 @@ def titans_update(memory_id: str, content: str = None, metadata: dict = None) ->
     Returns:
         Updated memory
     """
-    return titans_memory.update_memory(memory_id, content=content, metadata=metadata)
+    return get_titans_memory().update_memory(memory_id, content=content, metadata=metadata)
 
 
 @mcp.tool()
@@ -85,7 +85,7 @@ def titans_delete(memory_id: str) -> bool:
     Returns:
         True if deleted successfully
     """
-    return titans_memory.delete_memory(memory_id)
+    return get_titans_memory().delete_memory(memory_id)
 
 
 @mcp.tool()
@@ -99,7 +99,7 @@ def titans_record_feedback(memory_id: str, success: bool) -> dict:
     Returns:
         Updated memory with new usefulness score
     """
-    return titans_memory.record_feedback(memory_id, success)
+    return get_titans_memory().record_feedback(memory_id, success)
 
 
 @mcp.tool()
@@ -112,7 +112,7 @@ def titans_get_candidates(threshold: float = None) -> list:
     Returns:
         List of candidate memories sorted by retrieval_weight
     """
-    return titans_memory.get_forgetting_candidates(threshold)
+    return get_titans_memory().get_forgetting_candidates(threshold)
 
 
 @mcp.tool()
@@ -125,7 +125,7 @@ def titans_demote(memory_id: str) -> dict:
     Returns:
         Updated memory with status=demoted
     """
-    return titans_memory.demote_memory(memory_id)
+    return get_titans_memory().demote_memory(memory_id)
 
 
 @mcp.tool()
@@ -138,7 +138,7 @@ def titans_archive(memory_id: str) -> dict:
     Returns:
         Updated memory with status=archived
     """
-    return titans_memory.archive_memory(memory_id)
+    return get_titans_memory().archive_memory(memory_id)
 
 
 @mcp.tool()
@@ -148,7 +148,7 @@ def titans_get_stats() -> dict:
     Returns:
         Statistics dict with counts and averages
     """
-    return titans_memory.get_stats()
+    return get_titans_memory().get_stats()
 
 
 @mcp.tool()
@@ -162,14 +162,14 @@ def titans_route(memory_id: str, pool: str) -> dict:
     Returns:
         Updated memory
     """
-    memory = titans_memory.get_memory(memory_id)
+    memory = get_titans_memory().get_memory(memory_id)
     if not memory:
         raise ValueError(f"Memory {memory_id} not found")
 
     metadata = memory.get("metadata", {})
     metadata["pool"] = pool
 
-    return titans_memory.update_memory(memory_id, metadata=metadata)
+    return get_titans_memory().update_memory(memory_id, metadata=metadata)
 
 
 @mcp.tool()
@@ -184,7 +184,7 @@ def titans_search_pool(query: str, pool: str, limit: int = 10) -> list:
     Returns:
         List of memories from pool ranked by retrieval_weight
     """
-    return titans_memory.search_memories(query, pool=pool, limit=limit)
+    return get_titans_memory().search_memories(query, pool=pool, limit=limit)
 
 
 def main():

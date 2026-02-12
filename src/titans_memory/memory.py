@@ -38,8 +38,8 @@ class TitansMemory:
         # Route to appropriate pool
         memory_pool = router.route_memory(content, explicit_pool=pool)
 
-        # Get existing memories for surprise calculation
-        existing = self.search_memories("", limit=100)
+        # Get existing memories for surprise calculation (without updating access stats)
+        existing = self.get_all_memories()
 
         # Calculate surprise score
         surprise_score = metrics.calculate_surprise(content, existing)
@@ -345,5 +345,13 @@ class TitansMemory:
         return stats
 
 
-# Global memory instance
-titans_memory = TitansMemory()
+# Global memory instance - lazy initialization
+titans_memory = None
+
+
+def get_titans_memory() -> TitansMemory:
+    """Get or create the global TitansMemory instance."""
+    global titans_memory
+    if titans_memory is None:
+        titans_memory = TitansMemory()
+    return titans_memory
