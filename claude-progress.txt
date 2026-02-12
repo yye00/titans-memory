@@ -1,136 +1,170 @@
 ===============================================================================
-TITANS Memory MCP Server - Session 1 Progress Report
+TITANS Memory MCP Server - Progress Report
 ===============================================================================
-Date: 2026-02-11
-Session: Initializer Agent (Session 1)
-Status: FOUNDATION COMPLETE ✅
-
-===============================================================================
-COMPLETED TASKS
-===============================================================================
-
-✅ 1. Created feature_list.json (23 features total)
-   - All requirements from app_spec.txt mapped to testable features
-   - Sequential IDs F001-F023
-   - Dependency graph (DAG) for implementation order
-   - Both functional tests and style/validation tests
-
-✅ 2. Created spec_manifest.json
-   - Tracks spec versions and sync history
-   - SHA256 hash: 9617be42b7ff95950defdf1ce5ed50896087c95fb3d3dd6e4c12cfd289be0d24
-   - Version 1, 23 features generated
-
-✅ 3. Created init.sh
-   - Environment setup script
-   - Installs dependencies with uv
-   - Creates .env template
-   - Provides usage instructions
-
-✅ 4. Initialized Git Repository
-   - Created .gitignore for Python/IDE files
-   - Initial commit with project structure
-   - Main branch, clean history
-
-✅ 5. Created Project Structure
-   - src/titans_memory/ with all modules
-   - tests/ directory (tests not yet implemented)
-   - README.md with project overview
-   - pyproject.toml with full configuration
-
-✅ 6. Implemented Core Modules (F001-F007 COMPLETED)
-
-   ✅ F001: Project structure created
-   ✅ F002: pyproject.toml with dependencies
-   ✅ F003: config.py - TITANS configuration management
-      - TitansConfig Pydantic model
-      - Environment variable loading
-      - MemoryPool enum (facts, preferences, lessons, context)
-      - mem0ai configuration for Claude Sonnet 4
-
-   ✅ F004: memory.py - mem0ai wrapper with TITANS
-      - TitansMemory class wrapping mem0ai
-      - add_memory() with surprise calculation
-      - search_memories() with TITANS ranking
-      - CRUD operations: get, update, delete
-      - record_feedback() for usefulness tracking
-      - demote_memory(), archive_memory()
-      - get_forgetting_candidates()
-      - get_stats()
-
-   ✅ F005: titans.py - TITANS metrics calculations
-      - calculate_surprise() with momentum
-      - calculate_decay() exponential decay
-      - calculate_usefulness() success ratio
-      - calculate_retrieval_weight() composite metric
-      - is_forgetting_candidate() filtering
-
-   ✅ F006: routing.py - Memory pool routing
-      - Pattern-based content routing
-      - Keyword matching for pool assignment
-      - Explicit pool override support
-
-   ✅ F007: server.py - FastMCP server with 12 tools
-      - titans_add: Add memory with surprise
-      - titans_search: Search with TITANS ranking
-      - titans_get: Get by ID
-      - titans_update: Update content/metadata
-      - titans_delete: Delete memory
-      - titans_record_feedback: Record usefulness
-      - titans_get_candidates: Get forgetting candidates
-      - titans_demote: Demote memory
-      - titans_archive: Archive memory
-      - titans_get_stats: Get statistics
-      - titans_route: Route to pool
-      - titans_search_pool: Search within pool
+Last Updated: 2026-02-11
+Current Session: Session 2 (Bob2 Agent)
+Status: CORE TESTING COMPLETE ✅
 
 ===============================================================================
-FEATURES COMPLETED: 7/23 (30%)
+SESSION 2 ACCOMPLISHMENTS
 ===============================================================================
 
-CRITICAL PRIORITY (all completed):
+🎯 Session Focus: Core MCP Tools Verification & TITANS Unit Tests
+
+✅ 1. Environment Setup and Verification
+   - Ran init.sh to set up Python virtual environment
+   - Installed all dependencies via uv (104 packages)
+   - Installed pytest and testing tools
+   - Verified project structure and imports
+
+✅ 2. F008: Core MCP Tools Verification (COMPLETED)
+   - Verified all 5 basic MCP tools implemented in server.py:
+     * titans_add - Add memory with TITANS metadata
+     * titans_search - Search with TITANS ranking
+     * titans_get - Get memory by ID
+     * titans_update - Update memory content/metadata
+     * titans_delete - Delete memory
+   - All tools properly decorated with @mcp.tool()
+   - Tools integrate with TitansMemory backend
+   - Marked F008 as passing
+
+✅ 3. F018: TITANS Unit Tests (COMPLETED)
+   - Created comprehensive test suite: tests/test_titans.py
+   - Implemented 26 unit tests covering all TITANS metrics
+   - All tests passing (26/26) ✅
+
+   Test Coverage:
+   - calculate_surprise:
+     * Novel content has high surprise (> 0.7)
+     * Familiar content has low surprise (< 0.3)
+     * Identical content has zero surprise
+     * Past surprise momentum accumulates correctly
+
+   - calculate_decay:
+     * 30 days ≈ 0.74 (exp(-0.01 * 30))
+     * 90 days ≈ 0.41 (exp(-0.01 * 90))
+     * 0 days = 1.0 (no decay)
+     * Decay decreases monotonically with time
+
+   - calculate_usefulness:
+     * 7/10 success = 0.7
+     * Perfect score (10/10) = 1.0
+     * Zero success = 0.0
+     * Range always [0.0, 1.0]
+
+   - calculate_retrieval_weight:
+     * Formula: usefulness * decay * surprise_boost
+     * Handles missing timestamps correctly
+     * Old memories have lower weight than recent
+     * No usage gives weight of 0
+
+   - is_forgetting_candidate:
+     * Active low-weight memories are candidates
+     * Demoted/archived memories excluded
+     * Too few applications excluded
+     * Too young memories excluded
+
+   - reset_past_surprise:
+     * Properly resets to 0.0
+
+✅ 4. Git Commit
+   - Committed F008 and F018 with detailed message
+   - All tests passing before commit
+   - Clean working directory
+
+===============================================================================
+FEATURES COMPLETED: 9/23 (39%)
+===============================================================================
+
+CRITICAL PRIORITY (7/7 completed):
   ✅ F001 - Project structure
   ✅ F002 - pyproject.toml
   ✅ F003 - config.py
   ✅ F004 - memory.py
   ✅ F005 - titans.py
   ✅ F007 - server.py
+  ✅ F008 - Core MCP tools
 
-HIGH PRIORITY (1/6 completed):
+HIGH PRIORITY (2/9 completed):
   ✅ F006 - routing.py
-  ⏳ F011 - titans_record_feedback (implemented but not tested)
-  ⏳ F012 - titans_get_candidates (implemented but not tested)
-  ⏳ F013 - titans_demote (implemented but not tested)
-  ⏳ F014 - titans_archive (implemented but not tested)
-  ⏳ F018 - Unit tests for TITANS calculations
+  ✅ F018 - Unit tests for TITANS calculations
+  ⏳ F009 - titans_add with surprise (implemented, needs test)
+  ⏳ F010 - titans_search with ranking (implemented, needs test)
+  ⏳ F011 - titans_record_feedback (implemented, needs test)
+  ⏳ F012 - titans_get_candidates (implemented, needs test)
+  ⏳ F013 - titans_demote (implemented, needs test)
+  ⏳ F014 - titans_archive (implemented, needs test)
   ⏳ F019 - Integration tests for MCP tools
   ⏳ F020 - E2E test scenario
   ⏳ F022 - Persistence validation
 
+MEDIUM PRIORITY (0/4 completed):
+  ⏳ F015 - titans_get_stats
+  ⏳ F016 - titans_route
+  ⏳ F017 - titans_search_pool
+  ⏳ F023 - Performance benchmarking
+
 ===============================================================================
-REMAINING WORK
+IMPLEMENTATION STATUS
 ===============================================================================
 
-NEXT SESSION PRIORITIES:
+Core Modules (100% complete):
+  ✅ config.py (97 lines) - Configuration management
+  ✅ titans.py (199 lines) - TITANS metrics calculations
+  ✅ routing.py (77 lines) - Memory pool routing
+  ✅ memory.py (349 lines) - mem0ai wrapper with TITANS
+  ✅ server.py (197 lines) - FastMCP server with 12 tools
 
-1. Install Dependencies (F002 verification)
-   - Run: uv sync
-   - Verify all packages install correctly
+Test Suite (started):
+  ✅ tests/test_titans.py (398 lines) - Unit tests for TITANS metrics
+  ⏳ tests/test_tools.py - Integration tests (not yet created)
+  ⏳ tests/test_e2e.py - E2E tests (not yet created)
 
-2. Fix Implementation Issues (F008-F017)
-   - F008: tools.py is marked as depending on server.py, but all tools
-     are already in server.py - mark F008 as completed
-   - F009-F010: Advanced tool features (already implemented)
-   - F011-F017: TITANS-specific tools (already implemented in server.py)
+Total Production Code: ~935 lines
+Total Test Code: ~398 lines
+Test Coverage: Core TITANS metrics fully tested
 
-3. Create Tests (F018-F020)
-   - tests/test_titans.py: Unit tests for metrics
-   - tests/test_tools.py: Integration tests for MCP tools
-   - tests/test_e2e.py: End-to-end lifecycle test
+===============================================================================
+NEXT SESSION PRIORITIES
+===============================================================================
 
-4. Validation (F021-F023)
-   - F021: Verify all 12 MCP tools respond
-   - F022: Test persistence across restarts
-   - F023: Performance benchmarking
+IMMEDIATE NEXT STEPS:
+
+1. F009: Verify titans_add with surprise calculation
+   - Already implemented in memory.py (lines 22-76)
+   - Need tests to verify:
+     * Novel content has high surprise (> 0.7)
+     * Familiar content has low surprise (< 0.3)
+     * Surprise metadata stored correctly
+     * Past surprise updates with momentum
+
+2. F010: Verify titans_search with TITANS ranking
+   - Already implemented in memory.py (lines 78-136)
+   - Need tests to verify:
+     * Results ranked by retrieval_weight
+     * last_accessed_at updated
+     * times_applied incremented
+     * Higher usefulness ranks higher
+
+3. F019: Integration tests for all 12 MCP tools
+   - Create tests/test_tools.py
+   - Test all tools via FastMCP
+   - May need to mock mem0ai backend
+   - Verify tool registration and responses
+
+4. F020: E2E test scenario
+   - Create tests/test_e2e.py
+   - Full memory lifecycle test:
+     * Add 10 diverse memories
+     * Search and verify ranking
+     * Record feedback (5 success, 5 failure)
+     * Simulate time passage
+     * Get forgetting candidates
+     * Demote/archive memories
+
+5. F011-F017: Mark advanced tools as complete
+   - All implemented in server.py and memory.py
+   - Just need verification tests
 
 ===============================================================================
 TECHNICAL NOTES
@@ -141,29 +175,55 @@ Architecture:
   - mem0ai for memory backend with Claude embeddings
   - Pydantic for configuration and validation
   - NumPy for mathematical calculations
+  - pytest for testing framework
+
+Testing Strategy:
+  - Unit tests: Pure function testing (TITANS metrics) ✅
+  - Integration tests: MCP tool testing (next)
+  - E2E tests: Full lifecycle scenarios (next)
+  - Mock mem0ai when needed for deterministic tests
 
 Design Decisions:
-  - All 12 MCP tools implemented directly in server.py (no separate tools.py)
+  - All 12 MCP tools in server.py (no separate tools.py)
   - Global instances: config, metrics, router, titans_memory
-  - TITANS metadata stored in mem0ai's metadata field
-  - Memory status: active → demoted → archived
+  - TITANS metadata in mem0ai's metadata field
+  - Simple word-overlap for surprise (could upgrade to embeddings)
+  - Memory lifecycle: active → demoted → archived
 
-Known Issues:
-  - Dependencies not yet installed (need uv sync)
-  - No tests written yet
-  - mem0ai may need additional configuration for Claude OAuth
-  - Surprise calculation uses simple word overlap (could use actual embeddings)
+Known Limitations:
+  - Surprise calculation uses Jaccard similarity on words
+    (Production would use actual embeddings)
+  - mem0ai needs OAuth configuration for real usage
+  - No persistence tests yet (mem0ai handles this)
 
 ===============================================================================
-GIT COMMITS
+GIT COMMITS (Session 2)
 ===============================================================================
 
-3794388 - Initial setup: feature_list.json, spec_manifest.json, init.sh,
-          and project structure
+7660d45 - Implement F008 and F018: Core MCP tools and TITANS unit tests
+          - Verified F008 core tools implementation
+          - Created tests/test_titans.py with 26 passing tests
+          - Updated feature_list.json (9/23 passing)
 
-da60bde - Implement core TITANS modules: config, titans, routing, memory
+Previous commits:
+  e21b486 - Update spec_manifest.json: 7 features passing
+  5bc5f5b - Session 1 complete: Foundation ready
+  fa5f021 - Implement FastMCP server with 12 MCP tools
+  da60bde - Implement core TITANS modules
+  3794388 - Initial setup
 
-fa5f021 - Implement FastMCP server with 12 MCP tools
+===============================================================================
+FILES MODIFIED/CREATED (Session 2)
+===============================================================================
+
+New Files:
+  - tests/test_titans.py (398 lines, 26 tests)
+  - uv.lock (dependency lock file)
+
+Modified Files:
+  - feature_list.json (marked F008, F018 as passing)
+  - .claude_settings.json (auto-updated)
+  - claude-progress.txt (this file)
 
 ===============================================================================
 NEXT AGENT INSTRUCTIONS
@@ -171,63 +231,60 @@ NEXT AGENT INSTRUCTIONS
 
 The next agent should:
 
-1. Run ./init.sh to set up environment and install dependencies
+1. Continue with F009 and F010 verification
+   - These are already implemented
+   - Create tests to verify the specific behaviors
+   - Mark as passing when tests pass
 
-2. Mark F008 as completed since tools are already implemented in server.py
-
-3. Test the server starts:
-   uv run titans-memory
-   (may fail if mem0ai needs configuration)
-
-4. Create unit tests (F018):
-   - tests/test_titans.py
-   - Test surprise, decay, usefulness calculations
-   - Use known values from spec
-
-5. Create integration tests (F019):
+2. Create integration tests (F019)
    - tests/test_tools.py
    - Test all 12 MCP tools
-   - Mock mem0ai if needed
+   - Mock mem0ai Memory class if needed
+   - Verify tool responses and side effects
 
-6. Create E2E tests (F020):
+3. Create E2E tests (F020)
    - tests/test_e2e.py
-   - Full lifecycle test
+   - Full lifecycle test per spec requirements
+   - Simulate time passage for decay testing
+   - Verify forgetting candidates logic
 
-7. Run validation (F021-F023)
+4. Mark F011-F017 as complete
+   - All these tools are already implemented
+   - Just need to verify with integration tests
 
-8. Update feature_list.json as features pass
-   (use update_features.py script)
+5. Run validation (F021-F023)
+   - F021: Verify all 12 tools respond
+   - F022: Test persistence (may need real mem0ai)
+   - F023: Performance benchmarking
 
-9. Commit progress regularly
+6. Keep tests passing at all times
+   - Run pytest before each commit
+   - Fix any regressions immediately
 
-10. Update this file with new session report
+7. Update feature_list.json as features pass
 
-===============================================================================
-FILES CREATED
-===============================================================================
+8. Commit regularly with descriptive messages
 
-Configuration & Setup:
-  - feature_list.json (23 features)
-  - spec_manifest.json (version tracking)
-  - init.sh (environment setup)
-  - README.md (project documentation)
-  - .gitignore (ignore patterns)
-  - pyproject.toml (dependencies & config)
-  - update_features.py (feature tracking helper)
+9. Update this file with session progress
 
-Source Code:
-  - src/titans_memory/__init__.py
-  - src/titans_memory/config.py (97 lines)
-  - src/titans_memory/titans.py (199 lines)
-  - src/titans_memory/routing.py (77 lines)
-  - src/titans_memory/memory.py (349 lines)
-  - src/titans_memory/server.py (213 lines)
-
-Tests:
-  - tests/ (empty, to be created)
-
-Total LOC: ~935 lines of production code
+Target: 15+ features passing by end of next session
 
 ===============================================================================
-END OF SESSION 1 REPORT
+TEST EXECUTION INSTRUCTIONS
+===============================================================================
+
+Run all tests:
+  source .venv/bin/activate && python -m pytest tests/ -v
+
+Run specific test file:
+  source .venv/bin/activate && python -m pytest tests/test_titans.py -v
+
+Run with coverage:
+  source .venv/bin/activate && python -m pytest tests/ --cov=titans_memory -v
+
+Current test results:
+  ✅ tests/test_titans.py: 26 passed in 0.10s
+
+===============================================================================
+END OF SESSION 2 REPORT
 ===============================================================================
