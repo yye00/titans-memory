@@ -1,0 +1,491 @@
+name: titans-memory
+version: "0.1.0"
+description: |
+  TITANS Memory MCP Server
+  
+  A TITANS-enhanced memory layer for AI agents built on mem0ai.
+  Implements surprise-based learning, intelligent forgetting, and memory routing
+  based on the TITANS paper and follow-up research (MoM, LM2, M+).
+  
+  Key Features:
+  - Surprise-based memorization (memorable = unexpected)
+  - Past surprise momentum (context-aware learning)
+  - Usefulness tracking with feedback
+  - Time-based decay (forgetting old unused memories)
+  - Memory routing to specialized pools
+  - Forgetting lifecycle (active → demoted → archived)
+
+workspace: /home/captain/clawd/work/titans-memory
+
+# ============================================================
+# LLM CONFIGURATION
+# ============================================================
+#
+# Default: Claude via Claude Code Max Pro OAuth
+# NO separate ANTHROPIC_API_KEY required for Max Pro subscribers
+# OAuth token inherited from Claude Code session
+#
+# mem0ai config:
+#   llm:
+#     provider: anthropic
+#     config:
+#       model: claude-sonnet-4-20250514
+#   embedder:
+#     provider: anthropic (or openai)
+# ============================================================
+
+dependencies:
+  python:
+    - fastmcp>=0.1.0      # MCP server framework
+    - mem0ai>=2.1.0       # Memory backend
+    - pydantic>=2.0       # Data validation
+    - numpy>=1.24         # For calculations
+
+structure:
+  description: |
+    src/titans_memory/
+    ├── __init__.py
+    ├── server.py           # FastMCP server entry point
+    ├── tools.py            # MCP tool definitions
+    ├── memory.py           # mem0ai wrapper with TITANS
+    ├── titans.py           # TITANS metrics calculations
+    ├── routing.py          # Memory pool routing
+    └── config.py           # Configuration management
+
+# ============================================================
+# CORE CONCEPTS
+# ============================================================
+
+concepts:
+  memory_types:
+    working: "Current task context, session-scoped"
+    long_term: "Historical knowledge, persists, updated on surprise"
+    persistent: "Task/user meta-knowledge, permanent, rarely updated"
+  
+  titans_metrics:
+    surprise_score: "Gradient-based surprise on add (0.0-1.0)"
+    past_surprise: "Accumulated surprise momentum"
+    usefulness_score: "times_successful / times_applied"
+    times_applied: "How often memory was retrieved"
+    times_successful: "How often it helped (feedback)"
+    decay_factor: "exp(-decay_rate × days_since_access)"
+    retrieval_weight: "usefulness × decay × surprise_boost"
+    status: "active | demoted | archived"
+  
+  memory_pools:
+    facts: "Factual knowledge"
+    preferences: "User preferences"
+    lessons: "Learned patterns"
+    context: "Session context"
+
+# ============================================================
+# FEATURES
+# ============================================================
+
+features:
+
+  # ==================== PROJECT SETUP ====================
+
+  F001:
+    title: "Create project structure"
+    description: |
+      Create the basic project structure with src/titans_memory/ directory
+      and all required files.
+    priority: critical
+    depends_on: []
+    steps:
+      - "Step 1: Create src/titans_memory/ directory"
+      - "Step 2: Create __init__.py with version"
+      - "Step 3: Create empty module files"
+      - "Step 4: Create pyproject.toml"
+      - "Step 5: Verify structure matches spec"
+
+  F002:
+    title: "Create pyproject.toml with dependencies"
+    description: |
+      Create pyproject.toml with all required dependencies:
+      fastmcp, mem0ai, pydantic, numpy
+    priority: critical
+    depends_on: [F001]
+    steps:
+      - "Step 1: Create pyproject.toml"
+      - "Step 2: Add project metadata (name, version, description)"
+      - "Step 3: Add dependencies: fastmcp, mem0ai, pydantic, numpy"
+      - "Step 4: Add dev dependencies: pytest, pytest-asyncio"
+      - "Step 5: Configure entry point for MCP server"
+      - "Step 6: Verify with: uv sync"
+
+  F003:
+    title: "Create config.py with TITANS parameters"
+    description: |
+      Create configuration module with TITANS parameters and environment loading.
+    priority: critical
+    depends_on: [F001]
+    steps:
+      - "Step 1: Create config.py"
+      - "Step 2: Define TitansConfig Pydantic model"
+      - "Step 3: Add TITANS parameters: decay_rate=0.01, surprise_momentum=0.7"
+      - "Step 4: Add thresholds: demote=0.3, archive=0.15, purge=0.05"
+      - "Step 5: Add memory pools: facts, preferences, lessons, context"
+      - "Step 6: Load from environment variables with defaults"
+      - "Step 7: Test config loading"
+
+  # ==================== MEMORY BACKEND ====================
+
+  F004:
+    title: "Create memory.py with mem0ai wrapper"
+    description: |
+      Create memory module that wraps mem0ai with TITANS metadata storage.
+    priority: critical
+    depends_on: [F002, F003]
+    steps:
+      - "Step 1: Create memory.py"
+      - "Step 2: Initialize mem0ai Memory client"
+      - "Step 3: Configure for Claude (anthropic provider)"
+      - "Step 4: Add TITANS metadata to mem0ai metadata field"
+      - "Step 5: Implement add_memory() with metadata"
+      - "Step 6: Implement search_memories() with metadata retrieval"
+      - "Step 7: Implement get_memory() by ID"
+      - "Step 8: Implement update_memory()"
+      - "Step 9: Implement delete_memory()"
+      - "Step 10: Test CRUD operations"
+
+  F005:
+    title: "Create titans.py with metrics calculations"
+    description: |
+      Implement TITANS metrics: surprise, decay, usefulness, retrieval_weight.
+    priority: critical
+    depends_on: [F003]
+    steps:
+      - "Step 1: Create titans.py"
+      - "Step 2: Implement calculate_surprise(content, memory_pool)"
+      - "Step 3: Implement momentary surprise (1 - max_similarity)"
+      - "Step 4: Implement past surprise with momentum (eta)"
+      - "Step 5: Implement calculate_decay(days_since_access)"
+      - "Step 6: Implement calculate_usefulness(times_successful, times_applied)"
+      - "Step 7: Implement calculate_retrieval_weight(memory)"
+      - "Step 8: Test each calculation with known values"
+
+  F006:
+    title: "Create routing.py with memory pool routing"
+    description: |
+      Implement memory routing to specialized pools based on content.
+    priority: high
+    depends_on: [F003]
+    steps:
+      - "Step 1: Create routing.py"
+      - "Step 2: Define MemoryPool enum: facts, preferences, lessons, context"
+      - "Step 3: Implement route_memory(content) -> MemoryPool"
+      - "Step 4: Use keyword/pattern matching for routing"
+      - "Step 5: Allow explicit pool override"
+      - "Step 6: Test routing with sample content"
+
+  # ==================== MCP SERVER ====================
+
+  F007:
+    title: "Create server.py with FastMCP setup"
+    description: |
+      Create the FastMCP server entry point.
+    priority: critical
+    depends_on: [F004]
+    steps:
+      - "Step 1: Create server.py"
+      - "Step 2: Import FastMCP"
+      - "Step 3: Create MCP server instance"
+      - "Step 4: Register tools from tools.py"
+      - "Step 5: Add server startup/shutdown hooks"
+      - "Step 6: Test server starts without error"
+
+  F008:
+    title: "Create tools.py with core MCP tools"
+    description: |
+      Implement core MCP tools: titans_add, titans_search, titans_get,
+      titans_update, titans_delete.
+    priority: critical
+    depends_on: [F004, F005, F007]
+    steps:
+      - "Step 1: Create tools.py"
+      - "Step 2: Implement titans_add tool"
+      - "Step 3: Implement titans_search tool with TITANS ranking"
+      - "Step 4: Implement titans_get tool"
+      - "Step 5: Implement titans_update tool"
+      - "Step 6: Implement titans_delete tool"
+      - "Step 7: Test each tool via MCP"
+
+  F009:
+    title: "Implement titans_add with surprise calculation"
+    description: |
+      titans_add calculates surprise score on add and stores with metadata.
+    priority: critical
+    depends_on: [F005, F008]
+    steps:
+      - "Step 1: In titans_add, get existing memories for context"
+      - "Step 2: Calculate surprise score"
+      - "Step 3: Route to appropriate pool"
+      - "Step 4: Store with TITANS metadata"
+      - "Step 5: Update past_surprise state"
+      - "Step 6: Return memory with metrics"
+      - "Step 7: Test: novel content has high surprise"
+      - "Step 8: Test: familiar content has low surprise"
+
+  F010:
+    title: "Implement titans_search with TITANS ranking"
+    description: |
+      titans_search returns results ranked by retrieval_weight.
+    priority: critical
+    depends_on: [F005, F008]
+    steps:
+      - "Step 1: In titans_search, call mem0ai search"
+      - "Step 2: For each result, calculate current decay_factor"
+      - "Step 3: Calculate retrieval_weight"
+      - "Step 4: Sort by retrieval_weight descending"
+      - "Step 5: Update last_accessed_at for returned memories"
+      - "Step 6: Increment times_applied"
+      - "Step 7: Return with all TITANS metrics"
+      - "Step 8: Test: higher usefulness ranks higher"
+
+  # ==================== TITANS-SPECIFIC TOOLS ====================
+
+  F011:
+    title: "Implement titans_record_feedback tool"
+    description: |
+      Record success/failure feedback for memory usage.
+    priority: high
+    depends_on: [F008]
+    steps:
+      - "Step 1: Add titans_record_feedback tool"
+      - "Step 2: Accept memory_id and success (bool)"
+      - "Step 3: Increment times_applied"
+      - "Step 4: If success, increment times_successful"
+      - "Step 5: Recalculate usefulness_score"
+      - "Step 6: Update memory metadata"
+      - "Step 7: Test: 7/10 success = 0.7 usefulness"
+
+  F012:
+    title: "Implement titans_get_candidates tool"
+    description: |
+      Get memories that are candidates for forgetting.
+    priority: high
+    depends_on: [F005, F008]
+    steps:
+      - "Step 1: Add titans_get_candidates tool"
+      - "Step 2: Accept threshold parameter (default 0.3)"
+      - "Step 3: Filter: status=active, times_applied>=5, usefulness<=threshold"
+      - "Step 4: Filter: age >= 14 days"
+      - "Step 5: Sort by retrieval_weight ascending"
+      - "Step 6: Return candidates with metrics"
+      - "Step 7: Test: low-usefulness memories returned"
+
+  F013:
+    title: "Implement titans_demote tool"
+    description: |
+      Demote a memory (reduce priority, keep accessible).
+    priority: high
+    depends_on: [F008]
+    steps:
+      - "Step 1: Add titans_demote tool"
+      - "Step 2: Accept memory_id"
+      - "Step 3: Set status = 'demoted'"
+      - "Step 4: Set demoted_at timestamp"
+      - "Step 5: Update memory metadata"
+      - "Step 6: Test: demoted memory has status=demoted"
+
+  F014:
+    title: "Implement titans_archive tool"
+    description: |
+      Archive a memory (remove from active search, keep for restore).
+    priority: high
+    depends_on: [F008]
+    steps:
+      - "Step 1: Add titans_archive tool"
+      - "Step 2: Accept memory_id"
+      - "Step 3: Set status = 'archived'"
+      - "Step 4: Set archived_at timestamp"
+      - "Step 5: Update memory metadata"
+      - "Step 6: Test: archived memory excluded from search"
+
+  F015:
+    title: "Implement titans_get_stats tool"
+    description: |
+      Get statistics about memory pools and TITANS metrics.
+    priority: medium
+    depends_on: [F008]
+    steps:
+      - "Step 1: Add titans_get_stats tool"
+      - "Step 2: Count memories per pool"
+      - "Step 3: Count by status (active, demoted, archived)"
+      - "Step 4: Calculate average usefulness"
+      - "Step 5: Calculate average surprise"
+      - "Step 6: Return stats object"
+      - "Step 7: Test: stats reflect actual state"
+
+  # ==================== MEMORY ROUTING TOOLS ====================
+
+  F016:
+    title: "Implement titans_route tool"
+    description: |
+      Explicitly route a memory to a specific pool.
+    priority: medium
+    depends_on: [F006, F008]
+    steps:
+      - "Step 1: Add titans_route tool"
+      - "Step 2: Accept memory_id and pool"
+      - "Step 3: Validate pool is valid"
+      - "Step 4: Update memory pool metadata"
+      - "Step 5: Test: memory moved to new pool"
+
+  F017:
+    title: "Implement titans_search_pool tool"
+    description: |
+      Search within a specific memory pool.
+    priority: medium
+    depends_on: [F006, F010]
+    steps:
+      - "Step 1: Add titans_search_pool tool"
+      - "Step 2: Accept query and pool"
+      - "Step 3: Filter by pool in metadata"
+      - "Step 4: Apply TITANS ranking"
+      - "Step 5: Test: only pool memories returned"
+
+  # ==================== TESTING ====================
+
+  F018:
+    title: "Create unit tests for TITANS calculations"
+    description: |
+      Unit tests for surprise, decay, usefulness, retrieval_weight.
+    priority: high
+    depends_on: [F005]
+    steps:
+      - "Step 1: Create tests/test_titans.py"
+      - "Step 2: Test calculate_surprise with novel content > 0.7"
+      - "Step 3: Test calculate_surprise with familiar content < 0.3"
+      - "Step 4: Test calculate_decay: 30 days ≈ 0.74"
+      - "Step 5: Test calculate_decay: 90 days ≈ 0.41"
+      - "Step 6: Test calculate_usefulness: 7/10 = 0.7"
+      - "Step 7: Test calculate_retrieval_weight formula"
+
+  F019:
+    title: "Create integration tests for MCP tools"
+    description: |
+      Integration tests for all 12 MCP tools.
+    priority: high
+    depends_on: [F008, F011, F012, F013, F014, F015, F016, F017]
+    steps:
+      - "Step 1: Create tests/test_tools.py"
+      - "Step 2: Test titans_add stores with metrics"
+      - "Step 3: Test titans_search returns ranked results"
+      - "Step 4: Test titans_get returns memory with metrics"
+      - "Step 5: Test titans_update modifies content"
+      - "Step 6: Test titans_delete removes memory"
+      - "Step 7: Test titans_record_feedback updates usefulness"
+      - "Step 8: Test titans_get_candidates filters correctly"
+      - "Step 9: Test titans_demote sets status"
+      - "Step 10: Test titans_archive excludes from search"
+      - "Step 11: Test titans_get_stats returns counts"
+      - "Step 12: Test titans_route moves to pool"
+      - "Step 13: Test titans_search_pool filters by pool"
+
+  F020:
+    title: "Create E2E test scenario"
+    description: |
+      End-to-end test of complete memory lifecycle.
+    priority: high
+    depends_on: [F019]
+    steps:
+      - "Step 1: Create tests/test_e2e.py"
+      - "Step 2: Add 10 diverse memories across pools"
+      - "Step 3: Search and verify ranking"
+      - "Step 4: Record 5 success, 5 failure feedback"
+      - "Step 5: Verify usefulness = 0.5"
+      - "Step 6: Simulate 30 days (mock time)"
+      - "Step 7: Verify decay ≈ 0.74"
+      - "Step 8: Get forgetting candidates"
+      - "Step 9: Demote lowest usefulness"
+      - "Step 10: Verify status = demoted"
+      - "Step 11: Archive old memory"
+      - "Step 12: Verify excluded from search"
+
+  # ==================== VALIDATION ====================
+
+  F021:
+    title: "Validate all MCP tools respond without error"
+    description: |
+      Ensure all 12 MCP tools are registered and respond.
+    priority: critical
+    depends_on: [F019]
+    steps:
+      - "Step 1: Start MCP server"
+      - "Step 2: List available tools"
+      - "Step 3: Verify 12 tools present"
+      - "Step 4: Call each tool with valid input"
+      - "Step 5: Verify no errors"
+
+  F022:
+    title: "Validate persistence across restarts"
+    description: |
+      Ensure memories survive server restart.
+    priority: high
+    depends_on: [F020]
+    steps:
+      - "Step 1: Add memory"
+      - "Step 2: Stop server"
+      - "Step 3: Start server"
+      - "Step 4: Search for memory"
+      - "Step 5: Verify memory exists with metrics"
+
+  F023:
+    title: "Validate performance requirements"
+    description: |
+      Ensure performance meets targets.
+    priority: medium
+    depends_on: [F020]
+    steps:
+      - "Step 1: Benchmark titans_add: < 500ms"
+      - "Step 2: Benchmark titans_search (100 memories): < 200ms"
+      - "Step 3: Benchmark server startup: < 3s"
+      - "Step 4: Document results"
+
+# ============================================================
+# TEST FIXTURES
+# ============================================================
+
+test_fixtures:
+  sample_memories:
+    - content: "User prefers Python over JavaScript"
+      pool: preferences
+    - content: "Always run pytest before committing"
+      pool: lessons
+    - content: "Project uses FastAPI for REST endpoints"
+      pool: facts
+    - content: "Current task: implement auth middleware"
+      pool: context
+  
+  expected_values:
+    novel_surprise: 0.8
+    familiar_surprise: 0.2
+    decay_30_days: 0.74
+    decay_90_days: 0.41
+
+# ============================================================
+# VALIDATION CRITERIA
+# ============================================================
+
+validation:
+  functional:
+    - "All 12 MCP tools respond without error"
+    - "Memories persist across server restarts"
+    - "Search returns relevant results (top-3 precision > 0.8)"
+    - "Surprise scores range 0.0-1.0"
+    - "Decay calculation matches formula"
+  
+  performance:
+    - "Add memory: < 500ms"
+    - "Search (100 memories): < 200ms"
+    - "Startup time: < 3s"
+  
+  titans_compliance:
+    - "Surprise momentum accumulates correctly"
+    - "Context change resets past_surprise"
+    - "Usefulness tracks success/failure ratio"
+    - "Forgetting candidates identified at thresholds"
+    - "Memory pools route correctly"
