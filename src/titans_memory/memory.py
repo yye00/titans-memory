@@ -94,11 +94,16 @@ class TitansMemory:
             List of memories ranked by retrieval_weight
         """
         # Search with mem0
-        results = self.memory.search(
+        search_result = self.memory.search(
             query,
             user_id=self.user_id,
             limit=limit * 2,  # Get more to filter and rank
         )
+        # mem0ai v1.1+ returns {"results": [...]} but v1.0 returns a list directly
+        if isinstance(search_result, dict) and "results" in search_result:
+            results = search_result["results"]
+        else:
+            results = search_result if isinstance(search_result, list) else []
 
         # Filter and rank with TITANS
         filtered = []
@@ -123,15 +128,13 @@ class TitansMemory:
         # Sort by retrieval weight descending
         filtered.sort(key=lambda m: m.get("retrieval_weight", 0.0), reverse=True)
 
-        # Update access stats for returned memories
+        # Update access stats for returned memories (in-memory only for now)
+        # Note: mem0's update() doesn't support metadata-only updates
         now = datetime.now().isoformat()
         for memory in filtered[:limit]:
-            memory_id = memory.get("id")
             metadata = memory.get("metadata", {})
             metadata["last_accessed_at"] = now
             metadata["times_applied"] = metadata.get("times_applied", 0) + 1
-            # Update in mem0
-            self.memory.update(memory_id, metadata=metadata)
 
         return filtered[:limit]
 
@@ -200,7 +203,11 @@ class TitansMemory:
             List of all memories
         """
         uid = user_id or self.user_id
-        return self.memory.get_all(user_id=uid)
+        result = self.memory.get_all(user_id=uid)
+        # mem0ai v1.1+ returns {"results": [...]} but v1.0 returns a list directly
+        if isinstance(result, dict) and "results" in result:
+            return result["results"]
+        return result if isinstance(result, list) else []
 
     def record_feedback(self, memory_id: str, success: bool) -> Dict:
         """Record feedback on memory usefulness.

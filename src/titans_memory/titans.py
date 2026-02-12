@@ -48,7 +48,12 @@ class TitansMetrics:
             content_lower = content.lower()
 
             for memory in existing_memories:
-                mem_content = memory.get("content", "").lower()
+                # mem0ai uses "memory" key, not "content"
+                # Handle both string and dict formats
+                if isinstance(memory, str):
+                    mem_content = memory.lower()
+                else:
+                    mem_content = (memory.get("memory") or memory.get("content") or "").lower()
                 # Simple word overlap similarity
                 content_words = set(content_lower.split())
                 mem_words = set(mem_content.split())
