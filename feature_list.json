@@ -13,8 +13,8 @@
       "Step 4: Create pyproject.toml",
       "Step 5: Verify structure matches spec"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -27,6 +27,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -35,7 +41,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F001"],
+    "depends_on": [
+      "F001"
+    ],
     "description": "Create pyproject.toml with all required dependencies: fastmcp, mem0ai, pydantic, numpy",
     "steps": [
       "Step 1: Create pyproject.toml",
@@ -45,8 +53,8 @@
       "Step 5: Configure entry point for MCP server",
       "Step 6: Verify with: uv sync"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -59,6 +67,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -67,7 +81,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F001"],
+    "depends_on": [
+      "F001"
+    ],
     "description": "Create configuration module with TITANS parameters and environment loading",
     "steps": [
       "Step 1: Create config.py",
@@ -78,8 +94,8 @@
       "Step 6: Load from environment variables with defaults",
       "Step 7: Test config loading"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -92,6 +108,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -100,7 +122,10 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F002", "F003"],
+    "depends_on": [
+      "F002",
+      "F003"
+    ],
     "description": "Create memory module that wraps mem0ai with TITANS metadata storage",
     "steps": [
       "Step 1: Create memory.py",
@@ -114,8 +139,8 @@
       "Step 9: Implement delete_memory()",
       "Step 10: Test CRUD operations"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -128,6 +153,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -136,7 +167,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F003"],
+    "depends_on": [
+      "F003"
+    ],
     "description": "Implement TITANS metrics: surprise, decay, usefulness, retrieval_weight",
     "steps": [
       "Step 1: Create titans.py",
@@ -148,8 +181,8 @@
       "Step 7: Implement calculate_retrieval_weight(memory)",
       "Step 8: Test each calculation with known values"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -162,6 +195,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -170,7 +209,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F003"],
+    "depends_on": [
+      "F003"
+    ],
     "description": "Implement memory routing to specialized pools based on content",
     "steps": [
       "Step 1: Create routing.py",
@@ -180,8 +221,8 @@
       "Step 5: Allow explicit pool override",
       "Step 6: Test routing with sample content"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -194,6 +235,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -202,7 +249,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F004"],
+    "depends_on": [
+      "F004"
+    ],
     "description": "Create the FastMCP server entry point",
     "steps": [
       "Step 1: Create server.py",
@@ -212,8 +261,8 @@
       "Step 5: Add server startup/shutdown hooks",
       "Step 6: Test server starts without error"
     ],
-    "passes": false,
-    "passed_at": null,
+    "passes": true,
+    "passed_at": "2026-02-11T21:54:14.616435",
     "needs_reverification": false,
     "reverification_reason": null,
     "deprecated": false,
@@ -226,6 +275,12 @@
         "timestamp": "2026-02-11T00:00:00Z",
         "action": "created",
         "description": "Initial feature from spec v1"
+      },
+      {
+        "version": 1,
+        "timestamp": "2026-02-11T21:54:14.616435",
+        "action": "completed",
+        "description": "Feature implemented and verified"
       }
     ]
   },
@@ -234,7 +289,11 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F004", "F005", "F007"],
+    "depends_on": [
+      "F004",
+      "F005",
+      "F007"
+    ],
     "description": "Implement core MCP tools: titans_add, titans_search, titans_get, titans_update, titans_delete",
     "steps": [
       "Step 1: Create tools.py",
@@ -267,7 +326,10 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F005", "F008"],
+    "depends_on": [
+      "F005",
+      "F008"
+    ],
     "description": "titans_add calculates surprise score on add and stores with metadata",
     "steps": [
       "Step 1: In titans_add, get existing memories for context",
@@ -301,7 +363,10 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F005", "F008"],
+    "depends_on": [
+      "F005",
+      "F008"
+    ],
     "description": "titans_search returns results ranked by retrieval_weight",
     "steps": [
       "Step 1: In titans_search, call mem0ai search",
@@ -335,7 +400,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F008"],
+    "depends_on": [
+      "F008"
+    ],
     "description": "Record success/failure feedback for memory usage",
     "steps": [
       "Step 1: Add titans_record_feedback tool",
@@ -368,7 +435,10 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F005", "F008"],
+    "depends_on": [
+      "F005",
+      "F008"
+    ],
     "description": "Get memories that are candidates for forgetting",
     "steps": [
       "Step 1: Add titans_get_candidates tool",
@@ -401,7 +471,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F008"],
+    "depends_on": [
+      "F008"
+    ],
     "description": "Demote a memory (reduce priority, keep accessible)",
     "steps": [
       "Step 1: Add titans_demote tool",
@@ -433,7 +505,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F008"],
+    "depends_on": [
+      "F008"
+    ],
     "description": "Archive a memory (remove from active search, keep for restore)",
     "steps": [
       "Step 1: Add titans_archive tool",
@@ -465,7 +539,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "medium",
-    "depends_on": ["F008"],
+    "depends_on": [
+      "F008"
+    ],
     "description": "Get statistics about memory pools and TITANS metrics",
     "steps": [
       "Step 1: Add titans_get_stats tool",
@@ -498,7 +574,10 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "medium",
-    "depends_on": ["F006", "F008"],
+    "depends_on": [
+      "F006",
+      "F008"
+    ],
     "description": "Explicitly route a memory to a specific pool",
     "steps": [
       "Step 1: Add titans_route tool",
@@ -529,7 +608,10 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "medium",
-    "depends_on": ["F006", "F010"],
+    "depends_on": [
+      "F006",
+      "F010"
+    ],
     "description": "Search within a specific memory pool",
     "steps": [
       "Step 1: Add titans_search_pool tool",
@@ -560,14 +642,16 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F005"],
+    "depends_on": [
+      "F005"
+    ],
     "description": "Unit tests for surprise, decay, usefulness, retrieval_weight calculations",
     "steps": [
       "Step 1: Create tests/test_titans.py",
       "Step 2: Test calculate_surprise with novel content > 0.7",
       "Step 3: Test calculate_surprise with familiar content < 0.3",
-      "Step 4: Test calculate_decay: 30 days ≈ 0.74",
-      "Step 5: Test calculate_decay: 90 days ≈ 0.41",
+      "Step 4: Test calculate_decay: 30 days \u2248 0.74",
+      "Step 5: Test calculate_decay: 90 days \u2248 0.41",
       "Step 6: Test calculate_usefulness: 7/10 = 0.7",
       "Step 7: Test calculate_retrieval_weight formula"
     ],
@@ -593,7 +677,16 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F008", "F011", "F012", "F013", "F014", "F015", "F016", "F017"],
+    "depends_on": [
+      "F008",
+      "F011",
+      "F012",
+      "F013",
+      "F014",
+      "F015",
+      "F016",
+      "F017"
+    ],
     "description": "Integration tests for all 12 MCP tools",
     "steps": [
       "Step 1: Create tests/test_tools.py",
@@ -632,7 +725,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F019"],
+    "depends_on": [
+      "F019"
+    ],
     "description": "End-to-end test of complete memory lifecycle",
     "steps": [
       "Step 1: Create tests/test_e2e.py",
@@ -641,7 +736,7 @@
       "Step 4: Record 5 success, 5 failure feedback",
       "Step 5: Verify usefulness = 0.5",
       "Step 6: Simulate 30 days (mock time)",
-      "Step 7: Verify decay ≈ 0.74",
+      "Step 7: Verify decay \u2248 0.74",
       "Step 8: Get forgetting candidates",
       "Step 9: Demote lowest usefulness",
       "Step 10: Verify status = demoted",
@@ -670,7 +765,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "critical",
-    "depends_on": ["F019"],
+    "depends_on": [
+      "F019"
+    ],
     "description": "Ensure all 12 MCP tools are registered and respond without error",
     "steps": [
       "Step 1: Start MCP server",
@@ -701,7 +798,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "high",
-    "depends_on": ["F020"],
+    "depends_on": [
+      "F020"
+    ],
     "description": "Ensure memories survive server restart",
     "steps": [
       "Step 1: Add memory",
@@ -732,7 +831,9 @@
     "spec_version_added": 1,
     "category": "functional",
     "priority": "medium",
-    "depends_on": ["F020"],
+    "depends_on": [
+      "F020"
+    ],
     "description": "Ensure performance meets targets: add < 500ms, search < 200ms, startup < 3s",
     "steps": [
       "Step 1: Benchmark titans_add: < 500ms",
